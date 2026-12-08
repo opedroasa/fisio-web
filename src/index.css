@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-fundo font-sans text-creme antialiased;
+}
+
+::selection {
+  @apply bg-dourado text-fundo;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
