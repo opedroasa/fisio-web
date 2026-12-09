@@ -1,13 +1,6 @@
 import fotoPrincipal from '../assets/foto-principal.png'
-import t2017 from '../assets/t-2017.png'
-import t2021 from '../assets/t-2021.png'
-import t2023 from '../assets/t-2023.png'
-import t2025Ufu from '../assets/t-2025-ufu.png'
-import t2025Pos from '../assets/t-2025-pos.png'
-import t2025Podcast from '../assets/t-2025-podcast.png'
-import t2026Palestra from '../assets/t-2026-palestra.png'
-import t2026Consultoria from '../assets/t-2026-consultoria.png'
-import t2026Workshop from '../assets/t-2026-workshop.png'
+import fotoPodcast from '../assets/t-2025-podcast.png'
+import fotoConsultoria from '../assets/t-2026-consultoria.png'
 import cLca from '../assets/c-lca.webp'
 import cTerapiaManual from '../assets/c-terapia-manual.webp'
 import cManipulacao from '../assets/c-manipulacao.webp'
@@ -25,20 +18,61 @@ export function linkWhatsapp(mensagem: string): string {
 
 export const linksNavegacao = [
   { rotulo: 'Sobre', href: '#sobre' },
-  { rotulo: 'Trajetória', href: '#trajetoria' },
-  { rotulo: 'Cursos', href: '#cursos' },
+  { rotulo: 'Mentoria', href: '#mentoria' },
   { rotulo: 'Palestras', href: '#palestras' },
   { rotulo: 'Casos', href: '#casos' },
-  { rotulo: 'Contato', href: '#contato' },
+  { rotulo: 'Atendimento', href: '#atendimento' },
 ]
 
-export type Numero = { valor: number; sufixo: string; rotulo: string; exemplo?: boolean }
+/** Card do topo, abaixo da foto. Textos definidos pelo Hugo. */
+export const credenciais = [
+  'Fisioterapeuta | CREFITO – 4/276622-F',
+  'Sócio proprietário Evidence Instituto Clínico & Evidence Foot Center – Uberlândia/MG',
+  'Pós Graduação em Fisioterapia Traumato-Ortopédica',
+]
+
+export type Numero = { valor: number; sufixo: string; rotulo: string; detalhe?: string }
 
 export const numeros: Numero[] = [
-  { valor: 9, sufixo: '+', rotulo: 'anos de jornada' },
-  { valor: 600, sufixo: '+', rotulo: 'alunos formados', exemplo: true },
-  { valor: 40, sufixo: '+', rotulo: 'turmas de cursos', exemplo: true },
-  { valor: 60, sufixo: '+', rotulo: 'palestras e workshops', exemplo: true },
+  { valor: 8, sufixo: '+', rotulo: 'anos de jornada' },
+  { valor: 400, sufixo: '+', rotulo: 'alunos formados', detalhe: 'graduação, pós-graduação e cursos' },
+  { valor: 500, sufixo: '+', rotulo: 'pacientes beneficiados com palmilhas' },
+]
+
+export type BlocoSobre = { icone: 'stethoscope' | 'footprints' | 'graduation' | 'mic' | 'target'; titulo: string; texto: string }
+
+/** Bio escrita pelo Hugo, um parágrafo por caixinha. Os títulos das caixinhas foram criados para o protótipo. */
+export const sobre: BlocoSobre[] = [
+  {
+    icone: 'stethoscope',
+    titulo: 'Experiência clínica',
+    texto:
+      'Fisioterapeuta em Uberlândia/MG, com mais de 8 anos de experiência na área de Ortopedia e Traumatologia, desenvolvendo uma atuação pautada na excelência clínica, no conhecimento científico e na constante evolução profissional.',
+  },
+  {
+    icone: 'footprints',
+    titulo: 'Evidence Instituto Clínico & Foot Center',
+    texto:
+      'É sócio-proprietário da Evidence Instituto Clínico e fundador do Evidence Foot Center, centro especializado em tornozelo e pé, onde atua na avaliação e reabilitação de disfunções musculoesqueléticas, além do desenvolvimento e da confecção de palmilhas terapêuticas personalizadas.',
+  },
+  {
+    icone: 'graduation',
+    titulo: 'Ensino e mentoria',
+    texto:
+      'Sua atuação também se estende à educação e ao desenvolvimento profissional. É professor de pós-graduação e idealizador de um programa de mentoria voltado a fisioterapeutas e estudantes de Fisioterapia, com o propósito de desenvolver competências, ampliar oportunidades e preparar profissionais para se destacarem no mercado de trabalho.',
+  },
+  {
+    icone: 'mic',
+    titulo: 'Palestras e consultoria',
+    texto:
+      'Além disso, atua como palestrante em eventos acadêmicos e realiza consultorias especializadas em treinamento comercial para lojas de tênis, integrando conhecimentos de biomecânica, análise da pisada e orientação técnica para qualificar a experiência de compra e a indicação de calçados.',
+  },
+  {
+    icone: 'target',
+    titulo: 'Propósito',
+    texto:
+      'Sua trajetória conecta assistência clínica, ensino e consultoria, transformando conhecimento técnico em resultados e contribuindo para o desenvolvimento da Fisioterapia e do mercado esportivo.',
+  },
 ]
 
 export type Especialidade = { icone: 'footprints' | 'bone' | 'hand' | 'activity'; titulo: string; texto: string }
@@ -66,64 +100,20 @@ export const especialidades: Especialidade[] = [
   },
 ]
 
-export type ItemTrajetoria = { ano: string; titulo: string; texto: string; imagem: string }
+/** Destaque da mentoria no topo da seção de cursos. Texto adaptado da bio do Hugo. */
+export const mentoria = {
+  titulo: 'Programa de Mentoria',
+  texto:
+    'Voltado a fisioterapeutas e estudantes de Fisioterapia, com o propósito de desenvolver competências, ampliar oportunidades e preparar profissionais para se destacarem no mercado de trabalho.',
+}
 
-export const trajetoria: ItemTrajetoria[] = [
-  {
-    ano: '2017',
-    titulo: 'A primeira apresentação',
-    texto: '6º período da faculdade, na Unitri: "Avaliação Funcional do Atleta". Nervoso, mas começando.',
-    imagem: t2017,
-  },
-  {
-    ano: '2021',
-    titulo: 'Primeiro curso, em plena pandemia',
-    texto: 'Princípios fundamentais da terapia manual para as primeiras turmas.',
-    imagem: t2021,
-  },
-  {
-    ano: '2023',
-    titulo: 'Ao lado do médico que me operou',
-    texto: 'Palestrante do curso de joelho, unindo a experiência de paciente e de terapeuta.',
-    imagem: t2023,
-  },
-  {
-    ano: '2025',
-    titulo: 'Aula na Universidade Federal de Uberlândia',
-    texto: 'O conceito Foot Core apresentado a alunos de fisioterapia da UFU.',
-    imagem: t2025Ufu,
-  },
-  {
-    ano: '2025',
-    titulo: 'De aluno a palestrante na pós',
-    texto: 'Palmilhas no contexto da dor, na mesma pós-graduação em que me formei.',
-    imagem: t2025Pos,
-  },
-  {
-    ano: '2025',
-    titulo: 'Convidado do podcast Ritmo Certo',
-    texto: 'Corrida, lesões e o papel da fisioterapia na performance.',
-    imagem: t2025Podcast,
-  },
-  {
-    ano: '2026',
-    titulo: 'Empreendedorismo no Seufisio Experience',
-    texto: '"Como se posicionar como marca no mercado" para fisioterapeutas.',
-    imagem: t2026Palestra,
-  },
-  {
-    ano: '2026',
-    titulo: 'Consultoria para o varejo de tênis',
-    texto: '"Comece pelo corredor, não pelo tênis": biomecânica aplicada à venda.',
-    imagem: t2026Consultoria,
-  },
-  {
-    ano: '2026',
-    titulo: 'Workshop para estudantes de medicina',
-    texto: 'Baropodometria e análise da pisada na prática.',
-    imagem: t2026Workshop,
-  },
-]
+/** Consultoria em treinamento comercial para lojas de tênis, em destaque na seção de palestras. */
+export const consultoria = {
+  titulo: 'Consultoria para lojas de tênis',
+  texto:
+    'Treinamento comercial que integra biomecânica, análise da pisada e orientação técnica para qualificar a experiência de compra e a indicação de calçados.',
+  imagem: fotoConsultoria,
+}
 
 export type Curso = {
   titulo: string
@@ -179,7 +169,7 @@ export const temasPalestras = [
 ]
 
 export const imagemPalestra = cPalestraColuna
-export const imagemPodcast = t2025Podcast
+export const imagemPodcast = fotoPodcast
 
 export type Caso = { paciente: string; queixa: string; abordagem: string; resultado: string }
 
@@ -220,6 +210,6 @@ export const clinicas = [
 ]
 
 export const formacao = [
-  { titulo: 'Pós-graduação', instituicao: 'IBRAESP' },
+  { titulo: 'Pós-graduação em Fisioterapia Traumato-Ortopédica', instituicao: 'IBRAESP' },
   { titulo: 'Graduação em Fisioterapia', instituicao: 'Unitri' },
 ]

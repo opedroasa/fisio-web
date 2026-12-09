@@ -4,7 +4,7 @@ import { Revelar, TituloSecao } from '../Revelar'
 
 export function Clinica() {
   return (
-    <section id="contato" className="bg-superficie py-20 md:py-32">
+    <section id="atendimento" className="bg-superficie py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <TituloSecao rotulo="Atendimento" titulo="Onde me encontrar">
           Atendo em Uberlândia-MG, no Evidence Instituto Clínico.

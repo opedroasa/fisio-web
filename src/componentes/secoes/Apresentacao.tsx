@@ -1,12 +1,14 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import { imagemDestaque } from '../../dados/conteudo'
+import { credenciais, imagemDestaque } from '../../dados/conteudo'
 
 export function Apresentacao() {
   const reduzirMovimento = useReducedMotion()
   const { scrollY } = useScroll()
-  const imagemY = useTransform(scrollY, [0, 600], [0, reduzirMovimento ? 0 : 120])
-  const opacidadeImagem = useTransform(scrollY, [0, 500], [1, 0.3])
+  // No celular a foto fica abaixo do texto: o parallax/esmaecer a escureceria justo quando ela aparece.
+  const efeitoRolagem = !reduzirMovimento && window.matchMedia('(min-width: 768px)').matches
+  const imagemY = useTransform(scrollY, [0, 600], [0, efeitoRolagem ? 120 : 0])
+  const opacidadeImagem = useTransform(scrollY, [0, 500], [1, efeitoRolagem ? 0.3 : 1])
 
   const surgir = (atraso: number) => ({
     initial: { opacity: 0, y: reduzirMovimento ? 0 : 30 },
@@ -32,21 +34,26 @@ export function Apresentacao() {
             <span className="text-dourado">Eduardo</span>
           </motion.h1>
           <motion.p {...surgir(0.35)} className="mt-6 max-w-md text-base text-suave md:text-lg">
-            Especialista em pé, tornozelo e joelho. Ensino terapia manual com o pé no chão da prática clínica,
-            em cursos, palestras e workshops.
+            Aqui você encontra tudo que precisa para que eu possa te ajudar!
           </motion.p>
-          <motion.div {...surgir(0.5)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <motion.div {...surgir(0.5)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="#cursos"
+              href="#atendimento"
               className="rounded-full bg-dourado px-7 py-3.5 text-center font-semibold text-fundo transition hover:bg-dourado-claro"
             >
-              Ver cursos
+              Agendar uma consulta
+            </a>
+            <a
+              href="#mentoria"
+              className="rounded-full border border-creme/20 px-7 py-3.5 text-center font-semibold transition hover:border-dourado hover:text-dourado"
+            >
+              Quero saber sobre a mentoria
             </a>
             <a
               href="#palestras"
               className="rounded-full border border-creme/20 px-7 py-3.5 text-center font-semibold transition hover:border-dourado hover:text-dourado"
             >
-              Convidar para palestra
+              Contratar para palestra/consultoria
             </a>
           </motion.div>
         </div>
@@ -64,10 +71,15 @@ export function Apresentacao() {
               alt="Hugo Eduardo palestrando com microfone"
               className="relative aspect-[4/5] w-full rounded-[1.75rem] object-cover object-[50%_20%] md:aspect-square"
             />
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-borda bg-fundo/70 p-4 backdrop-blur-md">
-              <p className="text-xs uppercase tracking-widest text-dourado">Formação</p>
-              <p className="text-sm text-creme">Fisioterapia · Unitri &nbsp;|&nbsp; Pós-graduação · IBRAESP</p>
-            </div>
+            {/* No celular o card fica abaixo da foto, para não cobrir o Hugo; no desktop ele sobrepõe a base da imagem */}
+            <ul className="relative mt-6 space-y-1.5 rounded-2xl border border-borda bg-superficie p-4 text-sm text-creme md:absolute md:bottom-4 md:left-4 md:right-4 md:mt-0 md:bg-fundo/75 md:backdrop-blur-md">
+              {credenciais.map((credencial) => (
+                <li key={credencial} className="flex gap-2">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-dourado" />
+                  {credencial}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </motion.div>
       </div>
