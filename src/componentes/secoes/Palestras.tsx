@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { Mic, Podcast } from 'lucide-react'
-import { imagemPodcast, imagemPalestra, temasPalestras, linkWhatsapp } from '../../dados/conteudo'
+import { Briefcase, Mic, Podcast } from 'lucide-react'
+import { consultoria, imagemPodcast, imagemPalestra, temasPalestras, linkWhatsapp } from '../../dados/conteudo'
 import { Revelar, TituloSecao } from '../Revelar'
 
 export function Palestras() {
@@ -8,7 +8,7 @@ export function Palestras() {
     <section id="palestras" className="relative overflow-hidden bg-superficie py-20 md:py-32">
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-dourado/10 blur-[120px]" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <TituloSecao rotulo="Palestras & Workshops" titulo="Leve o Hugo para o seu evento">
+        <TituloSecao rotulo="Palestras · Consultorias · Treinamentos" titulo="Leve o Hugo para o seu evento ou empresa">
           Universidades, pós-graduações, congressos, empresas e podcasts. Conteúdo técnico com uma comunicação que
           prende a plateia.
         </TituloSecao>
@@ -33,12 +33,12 @@ export function Palestras() {
 
             <Revelar atraso={0.2}>
               <a
-                href={linkWhatsapp('Olá Hugo! Gostaria de convidar você para uma palestra no nosso evento.')}
+                href={linkWhatsapp('Olá Hugo! Gostaria de contratar você para uma palestra/consultoria.')}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-dourado px-7 py-3.5 font-semibold text-fundo transition hover:bg-dourado-claro sm:w-auto"
               >
-                <Mic size={18} /> Convidar para palestra
+                <Mic size={18} /> Contratar para palestra/consultoria
               </a>
             </Revelar>
           </div>
@@ -66,6 +66,23 @@ export function Palestras() {
                   </p>
                   <p className="mt-1 font-display text-xl uppercase">Podcast Ritmo Certo</p>
                   <p className="text-sm text-suave">Corrida, lesões e fisioterapia na performance.</p>
+                </div>
+              </div>
+            </Revelar>
+            <Revelar className="col-span-2" atraso={0.25} escala={0.95}>
+              <div className="flex items-center gap-4 rounded-3xl border border-borda bg-fundo p-4">
+                <img
+                  src={consultoria.imagem}
+                  alt="Hugo em treinamento para equipe de loja de tênis"
+                  loading="lazy"
+                  className="h-24 w-24 shrink-0 rounded-2xl object-cover object-top sm:h-28 sm:w-28"
+                />
+                <div>
+                  <p className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-dourado">
+                    <Briefcase size={14} /> Consultoria
+                  </p>
+                  <p className="mt-1 font-display text-xl uppercase">{consultoria.titulo}</p>
+                  <p className="text-sm text-suave">{consultoria.texto}</p>
                 </div>
               </div>
             </Revelar>

@@ -1,14 +1,34 @@
-import { Check, Clock, Users } from 'lucide-react'
-import { cursos, linkWhatsapp } from '../../dados/conteudo'
+import { Check, Clock, Sparkles, Users } from 'lucide-react'
+import { cursos, linkWhatsapp, mentoria } from '../../dados/conteudo'
 import { Revelar, TituloSecao } from '../Revelar'
 
 export function Cursos() {
   return (
-    <section id="cursos" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
-      <TituloSecao rotulo="Cursos" titulo="Aprenda na prática">
-        Cursos presenciais para fisioterapeutas e estudantes: turmas reduzidas, muita prática e raciocínio clínico
-        baseado em evidência.
+    <section id="mentoria" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
+      <TituloSecao rotulo="Mentoria & Cursos" titulo="Aprenda na prática">
+        Mentoria e cursos presenciais para fisioterapeutas e estudantes: muita prática e raciocínio clínico baseado
+        em evidência.
       </TituloSecao>
+
+      <Revelar className="mb-6">
+        <div className="relative overflow-hidden rounded-3xl border border-dourado/40 bg-gradient-to-br from-dourado/15 via-superficie to-superficie p-6 md:flex md:items-center md:justify-between md:gap-10 md:p-10">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-dourado">
+              <Sparkles size={14} /> Destaque
+            </p>
+            <h3 className="mt-3 font-display text-3xl font-semibold uppercase md:text-4xl">{mentoria.titulo}</h3>
+            <p className="mt-3 leading-relaxed text-creme/85">{mentoria.texto}</p>
+          </div>
+          <a
+            href={linkWhatsapp('Olá Hugo! Quero saber sobre a mentoria.')}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-block w-full shrink-0 rounded-full bg-dourado px-7 py-3.5 text-center font-semibold text-fundo transition hover:bg-dourado-claro md:mt-0 md:w-auto"
+          >
+            Quero saber sobre a mentoria
+          </a>
+        </div>
+      </Revelar>
 
       <div className="grid gap-6 md:grid-cols-2">
         {cursos.map((curso, i) => (
